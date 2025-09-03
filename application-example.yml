@@ -1,0 +1,79 @@
+# GitHub Repository Activity Connector - Configuration Example
+# Copy this file to src/main/resources/application.yml and customize as needed
+
+github:
+  # GitHub API base URL (usually no need to change)
+  api-url: https://api.github.com
+  
+  # GitHub Personal Access Token
+  # REQUIRED for production use to avoid severe rate limiting
+  # Create at: https://github.com/settings/tokens
+  # Required scopes: public_repo, read:user
+  token: ${GITHUB_TOKEN:}
+
+server:
+  # Port for the REST API server
+  port: 8080
+
+spring:
+  main:
+    # Show Spring Boot banner on startup
+    banner-mode: "console"
+
+# Application-specific configuration
+app:
+  # Rate limiting settings
+  rate-limit:
+    # Maximum concurrent requests to GitHub API
+    # Recommended: 3-10 depending on your rate limit
+    max-concurrent-requests: 5
+    
+    # Retry configuration for failed requests
+    max-retries: 3
+    initial-delay-ms: 1000    # Start with 1 second delay
+    max-delay-ms: 30000       # Maximum 30 second delay
+  
+  # HTTP client timeout settings
+  timeout:
+    connection-timeout-ms: 10000  # 10 seconds to establish connection
+    read-timeout-ms: 30000        # 30 seconds to read response
+
+# Logging configuration
+logging:
+  level:
+    # Application logging level
+    com.githubrepoactivity: INFO
+    
+    # Uncomment for detailed debugging:
+    # com.githubrepoactivity: DEBUG
+    # org.springframework.web.reactive.function.client: DEBUG
+    
+    # Reduce Spring Boot noise in production:
+    # org.springframework: WARN
+    # org.apache.catalina: WARN
+
+# Example environment-specific configurations:
+
+---
+# Development profile
+spring:
+  config:
+    activate:
+      on-profile: dev
+logging:
+  level:
+    com.githubrepoactivity: DEBUG
+
+---
+# Production profile  
+spring:
+  config:
+    activate:
+      on-profile: prod
+logging:
+  level:
+    com.githubrepoactivity: WARN
+    org.springframework: WARN
+app:
+  rate-limit:
+    max-concurrent-requests: 10  # Higher concurrency for production

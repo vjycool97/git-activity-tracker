@@ -1,0 +1,18 @@
+github:
+  api-url: https://api.github.com
+  # Test configuration uses environment variable for token
+  # Set GITHUB_TOKEN environment variable for full integration tests
+  token: ${GITHUB_TOKEN:}
+
+server:
+  port: 0  # Random port for testing
+
+spring:
+  main:
+    banner-mode: "off"
+  
+logging:
+  level:
+    com.githubrepoactivity: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.test: DEBUG

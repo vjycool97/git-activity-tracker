@@ -1,0 +1,45 @@
+github:
+  api-url: https://api.github.com
+  # GitHub Personal Access Token for authentication
+  # IMPORTANT: Set GITHUB_TOKEN environment variable with your personal access token
+  # Token formats: ghp_* (personal), gho_* (OAuth), ghu_* (user-to-server), ghs_* (server-to-server)
+  # Rate Limits:
+  #   - Without token: 60 requests/hour per IP (very limited)
+  #   - With token: 5,000 requests/hour per token (recommended for production)
+  #   - Enterprise: up to 15,000 requests/hour
+  # 
+  # To create a token:
+  # 1. Go to GitHub Settings → Developer settings → Personal access tokens
+  # 2. Generate new token with 'public_repo' and 'read:user' scopes
+  # 3. Set as environment variable: export GITHUB_TOKEN=ghp_your_token_here
+  token: ${GITHUB_TOKEN:}
+server:
+  port: 8080
+
+spring:
+  main:
+    banner-mode: "console"
+
+# Application-specific configuration
+app:
+  # Rate limiting configuration
+  rate-limit:
+    # Maximum concurrent requests to GitHub API (default: 5)
+    max-concurrent-requests: 5
+    # Retry configuration
+    max-retries: 3
+    initial-delay-ms: 1000
+    max-delay-ms: 30000
+  
+  # Request timeout configuration
+  timeout:
+    connection-timeout-ms: 10000
+    read-timeout-ms: 30000
+
+# Logging configuration for debugging
+logging:
+  level:
+    com.githubrepoactivity: INFO
+    # Uncomment for debug logging:
+    # com.githubrepoactivity: DEBUG
+    # org.springframework.web.reactive.function.client: DEBUG

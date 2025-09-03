@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  github-repo-activity-connector:
+    build: .
+    image: github-repo-activity-connector:latest
+    container_name: github-repo-activity-connector
+    ports:
+      - "8080:8080"
+    environment:
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+    restart: unless-stopped
